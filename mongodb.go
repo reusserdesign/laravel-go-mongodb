@@ -62,7 +62,9 @@ func lookup(ctx context.Context) (m *Mongo, err error) {
 	return From(ctx), nil
 }
 
-// Register installs the package in an application.
+// Register installs the package in an application: its connections, the
+// mongodb cache store, session store, queue connection and search engine,
+// and the mongodb:migrate and mongodb:migrate:status commands.
 func (m *Mongo) Register(app *laravel.Registrar) error {
 	cfg := readConfig(app.Env(), app.Config())
 	for _, change := range m.configure {
@@ -72,6 +74,7 @@ func (m *Mongo) Register(app *laravel.Registrar) error {
 		return err
 	}
 	app.Services(m)
+	app.CacheStore("mongodb", m.CacheStore())
 
 	return nil
 }
