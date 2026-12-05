@@ -78,6 +78,7 @@ func (m *Mongo) Register(app *laravel.Registrar) error {
 	app.CacheStore("mongodb", m.CacheStore())
 	app.SessionStore("mongodb", m.SessionStore(app.Config().Session.Lifetime))
 	app.QueueConnection("mongodb", queue.Connection{Driver: m.QueueDriver(), Queue: cfg.Queue.Queue})
+	app.SearchEngine("mongodb", m.SearchEngine())
 
 	return nil
 }
