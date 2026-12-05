@@ -153,13 +153,26 @@ func Code(err error) int {
 	if errors.As(err, &server) {
 		return server.Code
 	}
-	var se mongo.ServerError
-	if errors.As(err, &se) {
-		for _, code := range []int{11000, 59, 40324, 115, 6047401, 31082, 26, 85, 86, 27} {
-			if se.HasErrorCode(code) {
-				return code
-			}
+	var command mongo.CommandError
+	if errors.As(err, &command) {
+		return int(command.Code)
+	}
+	var write mongo.WriteException
+	if errors.As(err, &write) {
+		if len(write.WriteErrors) > 0 {
+			return write.WriteErrors[0].Code
 		}
+		if write.WriteConcernError != nil {
+			return write.WriteConcernError.Code
+		}
+	}
+	var bulk mongo.BulkWriteException
+	if errors.As(err, &bulk) && len(bulk.WriteErrors) > 0 {
+		return bulk.WriteErrors[0].Code
+	}
+	var se mongo.ServerError
+	if errors.As(err, &se) && se.HasErrorCode(DuplicateKeyCode) {
+		return DuplicateKeyCode
 	}
 
 	return 0
