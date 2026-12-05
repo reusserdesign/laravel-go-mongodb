@@ -23,6 +23,7 @@ import (
 	"sync"
 
 	laravel "go.laravel.com"
+	"go.laravel.com/queue"
 )
 
 // Mongo is the package and the service that holds its connections.
@@ -76,6 +77,7 @@ func (m *Mongo) Register(app *laravel.Registrar) error {
 	app.Services(m)
 	app.CacheStore("mongodb", m.CacheStore())
 	app.SessionStore("mongodb", m.SessionStore(app.Config().Session.Lifetime))
+	app.QueueConnection("mongodb", queue.Connection{Driver: m.QueueDriver(), Queue: cfg.Queue.Queue})
 
 	return nil
 }
