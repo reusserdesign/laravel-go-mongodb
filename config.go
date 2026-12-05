@@ -39,6 +39,13 @@ type Config struct {
 	// Search configures the mongodb search engine, which
 	// SEARCH_ENGINE=mongodb selects.
 	Search SearchConfig
+
+	// Migrations are the migrations mongodb:migrate runs, in name order.
+	Migrations []Migration
+	// MigrationsCollection keeps which migrations ran.
+	// MONGODB_MIGRATIONS_COLLECTION sets it, and it is migrations unless
+	// set.
+	MigrationsCollection string
 }
 
 // ConnectionConfig configures one connection.
@@ -147,6 +154,7 @@ func readConfig(env *config.Env, cfg *config.Config) Config {
 		Search: SearchConfig{
 			Connection: env.String("MONGODB_SEARCH_CONNECTION", ""),
 		},
+		MigrationsCollection: env.String("MONGODB_MIGRATIONS_COLLECTION", "migrations"),
 	}
 }
 

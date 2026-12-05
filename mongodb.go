@@ -79,6 +79,7 @@ func (m *Mongo) Register(app *laravel.Registrar) error {
 	app.SessionStore("mongodb", m.SessionStore(app.Config().Session.Lifetime))
 	app.QueueConnection("mongodb", queue.Connection{Driver: m.QueueDriver(), Queue: cfg.Queue.Queue})
 	app.SearchEngine("mongodb", m.SearchEngine())
+	app.Commands(&migrateCommand{m: m}, &migrateStatusCommand{m: m})
 
 	return nil
 }
