@@ -75,6 +75,7 @@ func (m *Mongo) Register(app *laravel.Registrar) error {
 	}
 	app.Services(m)
 	app.CacheStore("mongodb", m.CacheStore())
+	app.SessionStore("mongodb", m.SessionStore(app.Config().Session.Lifetime))
 
 	return nil
 }
