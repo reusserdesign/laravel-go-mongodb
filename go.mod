@@ -3,8 +3,8 @@ module github.com/reusserdesign/laravel-go-mongodb
 go 1.27
 
 require (
-	go.laravel.com v0.2.0
-	go.mongodb.org/mongo-driver/v2 v2.10.1
+	go.laravel.com v0.3.0
+	go.mongodb.org/mongo-driver/v2 v2.11.0
 )
 
 require (
